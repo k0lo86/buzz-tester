@@ -1,88 +1,91 @@
-**Polski** | [English](README.en.md)
+**English** | [Polski](README.pl.md)
 
 # Buzz! Tester (SCEH-0005)
 
-Przeglądarkowy tester kontrolerów **Sony PlayStation Buzz! (SCEH-0005)** na wzór klasycznych gamepad testerów, napisany w czystym HTML/CSS/JS bez żadnych zewnętrznych zależności.
+A browser-based hardware tester for **Sony PlayStation Buzz! (SCEH-0005)** controllers, modeled after classic gamepad testers. Built with pure HTML/CSS/JS and zero external dependencies, with built-in **English / Polish / Spanish** UI auto-detection.
 
-**Wersja online:** [https://buzz.k0lo.pl](https://buzz.k0lo.pl)
+**Live demo:** [https://buzz.k0lo.pl](https://buzz.k0lo.pl)
 
-![Test wszystkich 20 przycisków na prawdziwym zestawie Logitech Buzz(tm) Controller V1 przez WebHID](img/webhid-full-test.png)
+![Testing all 20 buttons on a real Logitech Buzz(tm) Controller V1 via WebHID](img/webhid-full-test.png)
 
-## Zrzuty ekranu
+## Screenshots
 
-### Test na żywym zestawie SCEH-0005 (WebHID `054C:0002`)
-Wszystkie 4 kontrolery przetestowane (`20 / 20`), widoczne liczniki wciśnięć, znaczniki `✓` oraz odczyt surowych bajtów HID:
+### Live test on real SCEH-0005 hardware (WebHID `054C:0002`)
+All 4 handsets verified (`20 / 20`), with per-button press counters, `✓` checkmarks, and live raw HID bytes:
 
-![Zbliżenie na 4 przetestowane kontrolery Buzz! SCEH-0005](img/webhid-buzzers-closeup.jpg)
+![Close-up of all 4 tested Buzz! SCEH-0005 handsets](img/webhid-buzzers-closeup.jpg)
 
-### Test podświetlenia diod LED i dziennik zdarzeń
-Sterowanie fizycznymi diodami w czerwonych kopułkach BUZZ (pojedynczo, *Wszystkie ON/OFF*, *Fala LED*, *Auto-LED*) z podglądem wysyłanej ramki `OUT LED`:
+### LED test mode & event log
+Control the physical red LEDs inside the BUZZ domes (individually, *All ON/OFF*, *LED Chase*, *Auto-LED*) with a live `OUT LED` packet readout:
 
-![Test podświetlenia wszystkich 4 diod LED](img/led-test-mode.png)
+![All 4 red buzzer LEDs turned ON](img/led-test-mode.png)
 
-### Tryb „Kto pierwszy (Quiz)”
-Pomiar kolejności wciśnięcia czerwonego przycisku **BUZZ** z dokładnością do milisekund (`+ms`) i automatycznym zapaleniem diody zwycięzcy:
+### Quiz ("First-In") mode
+Measures who pressed the red **BUZZ** button first with millisecond deltas (`+ms`) and automatically lights up the winner's physical LED:
 
-![Tryb Quiz — Buzzer 3 jako zwycięzca rundy](img/quiz-race-mode.png)
+![Quiz mode — Buzzer 3 wins the round](img/quiz-race-mode.png)
 
 ---
 
-## Jak używać
+## How to Use
 
-### 1. Podłączenie kontrolerów
-1. Podłącz zestaw **Sony PlayStation Buzz! (SCEH-0005)** do portu USB komputera.
-2. Otwórz **[https://buzz.k0lo.pl](https://buzz.k0lo.pl)** (zalecana przeglądarka: **Chrome / Edge / Opera**).
-3. Wybierz jeden z trybów połączenia:
-   - **WebHID (zalecany — przyciski + LED):** kliknij **Połącz WebHID (LED + Przyciski)** i wybierz z listy `Logitech Buzz(tm) Controller V1` (`054C:0002`) lub odbiornik bezprzewodowy PS3 (`054C:1000`). Jeśli używasz zamiennika o innym ID, użyj przycisku **Wszystkie HID…**.
-   - **Gamepad API (fallback — tylko przyciski):** działa automatycznie w każdej nowoczesnej przeglądarce — po prostu wciśnij dowolny przycisk na kontrolerze.
-   - **Tryb podglądu (bez sprzętu):** możesz klikać przyciski myszką na ekranie lub używać klawiszy `1`–`4`.
+### 1. Connect your controllers
+1. Plug your **Sony PlayStation Buzz! (SCEH-0005)** USB set into your computer.
+2. Open **[https://buzz.k0lo.pl](https://buzz.k0lo.pl)** (recommended browser: **Chrome / Edge / Opera**).
+3. Choose a connection mode:
+   - **WebHID (recommended — buttons + LEDs):** click **Connect WebHID (LED + Buttons)** and select `Logitech Buzz(tm) Controller V1` (`054C:0002`) or the PS3 wireless receiver (`054C:1000`). For third-party clones with a different VID/PID, use **All HID…**.
+   - **Gamepad API (fallback — buttons only):** works automatically in any modern browser — just press any button on a handset.
+   - **UI Simulation (no hardware):** click buttons on screen with your mouse or press keys `1`–`4`.
 
-### 2. Test wszystkich 20 przycisków
-- Wciskaj po kolei czerwony przycisk **BUZZ** oraz 4 kolorowe przyciski (**Niebieski, Pomarańczowy, Zielony, Żółty**) na każdym z 4 kontrolerów.
-- Każdy sprawdzony przycisk otrzymuje zielony znacznik `✓` i zlicza liczbę wciśnięć (ułatwia wykrycie dwukliku lub niesprawnego styku).
-- Pasek postępu w górnym panelu zlicza przetestowane przyciski aż do `20 / 20`. Kliknij **Resetuj** (lub klawisz `R`), aby zacząć test od nowa.
+### 2. Test all 20 buttons
+- Press the big red **BUZZ** button and all 4 colored buttons (**Blue, Orange, Green, Yellow**) on each of the 4 handsets.
+- Each tested button gets a green `✓` badge and increments its press counter (handy for spotting double-clicks or sticky contacts).
+- The top progress bar tracks coverage up to `20 / 20`. Click **Reset** (or press `R`) to start a fresh test.
 
-### 3. Test diod LED (wymaga WebHID)
-- **Auto-LED:** domyślnie włączone — wciśnięcie czerwonego przycisku BUZZ zapala jego fizyczną diodę.
-- **Wszystkie ON / Wszystkie OFF:** jednoczesne zapalenie lub zgaszenie wszystkich 4 diod.
-- **Fala LED** (klawisz `L`): sekwencyjny test diod 1 → 2 → 3 → 4.
-- **Przyciski `LED 1..4`** pod każdym kontrolerem pozwalają ręcznie przełączać pojedyncze diody.
+### 3. Test the physical LEDs (requires WebHID)
+- **Auto-LED:** enabled by default — pressing a handset's red BUZZ button lights up its LED.
+- **All ON / All OFF:** turn all 4 LEDs on or off simultaneously.
+- **LED Chase** (`L` key): sequential chase animation `1 → 2 → 3 → 4`.
+- **`LED 1..4` buttons** below each handset toggle individual LEDs manually.
 
-### 4. Tryb „Kto pierwszy (Quiz)”
-- Zaznacz **Kto pierwszy (Quiz)** w górnym pasku.
-- Pierwszy gracz, który wciśnie czerwony przycisk **BUZZ**, zostaje wyróżniony zieloną ramką i zapala się jego dioda LED; kolejni gracze wyświetlają się na pasku wyników z różnicą czasu w `+ms`.
-- Wciśnij **Nowa runda** lub `Spację`, aby wyczyścić rundę i zgasić diody.
+### 4. Quiz ("First-In") mode
+- Enable **First-In (Quiz)** in the top toolbar.
+- The first player to hit their red **BUZZ** button is highlighted in green and their physical LED turns on; subsequent buzzers appear with `+ms` reaction deltas.
+- Click **New round (Space)** or press `Space` to clear the round and turn off the LEDs.
 
-### 5. Inspektor sprzętowy i mapowanie kolorów
-Na dole strony znajduje się panel diagnostyczny:
-- **Surowy pakiet HID (Hex & Bity):** podgląd bajtów `B0–B4` na żywo oraz ramki wyjściowej `OUT LED`.
-- **Matryca `B0–B19`:** stany wszystkich 20 surowych bitów/indeksów przycisków.
-- **Mapa kolorów:** jeśli na nietypowym sterowniku lub zamienniku kolorowe przyciski są zamienione miejscami, przełącz listę z `Standard SCEH-0005 (Y-G-O-B)` na `Odwrócona (B-O-G-Y)`.
+### 5. Hardware inspector & button mapping
+At the bottom of the page you'll find a live diagnostics panel:
+- **Raw HID Packet (Hex & Bits):** live `B0–B4` input bytes plus the outgoing `OUT LED` payload.
+- **`B0–B19` Matrix:** raw state of all 20 button bits/indices.
+- **Color Mapping:** if a clone or OS driver reverses the colored buttons, switch between `Standard SCEH-0005 (Y-G-O-B)` and `Reversed (B-O-G-Y)`.
 
-### Skróty klawiszowe
+### 6. Interface language
+The web app automatically detects your browser language (**Polish**, **Spanish**, or **English** as the default fallback) and includes a manual **`PL | EN | ES`** switcher in the top-right corner.
 
-| Klawisz | Działanie |
+### Keyboard shortcuts
+
+| Key | Action |
 | :--- | :--- |
-| `1` – `4` | Symulacja wciśnięcia czerwonego przycisku BUZZ 1–4 |
-| `L` | Włącz / wyłącz test **Fala LED** |
-| `R` | Resetuj liczniki i postęp testu (`0 / 20`) |
-| `Spacja` | Nowa runda w trybie **Quiz** |
+| `1` – `4` | Simulate pressing Red BUZZ button 1–4 |
+| `L` | Toggle **LED Chase** test |
+| `R` | Reset counters and test progress (`0 / 20`) |
+| `Space` | Start a new round in **Quiz** mode |
 
 ---
 
-## Uruchomienie lokalne
+## Running Locally
 
-WebHID wymaga bezpiecznego kontekstu (`https://` lub `http://localhost`):
+WebHID requires a secure context (`https://` or `http://localhost`):
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Następnie otwórz w przeglądarce: `http://localhost:8080`
+Then open `http://localhost:8080` in your browser.
 
-## Linux — uprawnienia WebHID (`udev`)
+## Linux — WebHID permissions (`udev`)
 
-Jeśli w Chrome/Edge na Linuksie przeglądarka widzi kontroler, ale nie może go otworzyć przez WebHID (brak uprawnień do `/dev/hidraw*`), dodaj regułę `udev`:
+If Chrome/Edge on Linux sees the controller in the WebHID picker but fails to open it (no permission to `/dev/hidraw*`), add a `udev` rule:
 
 ```bash
 sudo tee /etc/udev/rules.d/99-playstation-buzz.rules <<'EOF'
@@ -95,4 +98,4 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
 
-Po dodaniu reguły odłącz i podłącz ponownie kabel USB kontrolerów.
+Unplug and replug the USB cable after reloading the rules.
