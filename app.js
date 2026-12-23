@@ -8,13 +8,260 @@
     { vendorId: 0x054c, productId: 0x0005 }, // Alternative Buzz! revision
   ];
 
+  // =========================================================================
+  // Internationalization (PL / EN / ES — defaults to EN for other locales)
+  // =========================================================================
+  const I18N = {
+    en: {
+      pageTitle: 'Buzz! Tester — SCEH-0005 Hardware Tester',
+      metaDescription: 'Browser-based hardware tester for Sony PlayStation Buzz! (SCEH-0005) controllers via WebHID and Gamepad API with physical LED support.',
+      subtitle: 'Button & LED tester for PlayStation Buzz! controllers (WebHID + Gamepad API)',
+      statusDisconnected: 'Disconnected',
+      statusHidConnected: 'WebHID Connected',
+      statusGamepadConnected: 'Gamepad API (no LED)',
+      btnConnectHid: 'Connect WebHID (LED + Buttons)',
+      btnConnectAny: 'All HID…',
+      btnConnectAnyTitle: 'Show all HID devices (e.g. third-party clones or alternate PIDs)',
+      btnDisconnect: 'Disconnect',
+      labelProgress: 'All buttons test progress',
+      btnReset: 'Reset',
+      labelLedControl: 'LED control',
+      capRequiresHid: 'requires WebHID',
+      capActiveHid: 'active (WebHID)',
+      capPreviewOnly: 'preview only (connect WebHID for LED)',
+      btnLedAllOn: 'All ON',
+      btnLedAllOff: 'All OFF',
+      btnLedChase: 'LED Chase',
+      chkAutoLed: 'Auto-LED',
+      autoLedTitle: "Automatically light up a controller's LED while its red BUZZ button is pressed",
+      labelModes: 'Modes & options',
+      chkQuizMode: 'First-In (Quiz)',
+      quizModeTitle: 'Quiz show mode: detects who pressed the red BUZZ button first',
+      chkSound: 'Sound',
+      soundTitle: 'Play a short tone when a button is pressed',
+      mapStandard: 'Map: Standard SCEH-0005 (Y-G-O-B)',
+      mapSequential: 'Map: Reversed (B-O-G-Y)',
+      quizBadge: 'QUIZ MODE',
+      quizWaiting: 'Waiting for a red BUZZ button press…',
+      quizWinner: (n) => `First: BUZZER ${n}!`,
+      btnQuizReset: 'New round (Space)',
+      hintHtml: '<strong>Plug in your SCEH-0005 USB set</strong> and click <em>Connect WebHID</em> (Chrome/Edge/Opera — full button &amp; LED support) or simply press any button on a controller to use <em>Gamepad API</em> mode. You can also click buttons with your mouse or press <kbd>1</kbd>–<kbd>4</kbd> to test the UI.',
+      labelGamepad: 'Gamepad:',
+      inspectorTitle: 'Hardware Inspector & Raw Data',
+      metaModeLabel: 'Mode:',
+      metaDeviceLabel: 'Device:',
+      metaRateLabel: 'Reports:',
+      modeNone: 'Simulation / None',
+      cardRawHid: 'Raw HID Packet (Hex & Bits)',
+      waitingInput: 'Waiting for input data…',
+      cardMatrix: '20-Button Matrix (Indices B0–B19)',
+      cardEventLog: 'Event Log',
+      btnClear: 'Clear',
+      footerShortcutsHtml: 'Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> Buzzer 1–4 &middot; <kbd>L</kbd> LED Chase &middot; <kbd>R</kbd> Reset test &middot; <kbd>Space</kbd> New Quiz round',
+      colors: {
+        red: 'BUZZ',
+        blue: 'BLUE',
+        orange: 'ORANGE',
+        green: 'GREEN',
+        yellow: 'YELLOW',
+      },
+      ariaRed: (n) => `Buzzer ${n} Red BUZZ`,
+      ariaColor: (n, label) => `Buzzer ${n} ${label}`,
+      logReady: 'Ready. Connect a controller or click any button on screen.',
+      logCleared: 'Log cleared.',
+      logPressed: (n, label, count) => `Buzzer ${n} — ${label} pressed (#${count})`,
+      logReset: 'Reset counters and test progress.',
+      logLedError: (msg) => `LED send error: ${msg}`,
+      logChaseStarted: 'Started LED chase test.',
+      logHidConnected: (name, vidpid, outLen) => `WebHID connected: ${name} (${vidpid}, OUT=${outLen}B)`,
+      logHidOpenError: (msg) => `Failed to open WebHID: ${msg}`,
+      logHidNoSupport: 'This browser does not support WebHID. Use Chrome/Edge/Opera or test buttons via Gamepad API.',
+      alertHidNoSupport: 'Your browser does not support WebHID (required for physical LED control). You can still test buttons via Gamepad API or open this page in Chrome/Edge.',
+      logHidPickError: (msg) => `WebHID device picker error: ${msg}`,
+      logHidDisconnected: 'WebHID device disconnected.',
+      logHidUnplugged: 'USB controller unplugged (WebHID).',
+      logLedAllOn: 'LED: all ON',
+      logLedAllOff: 'LED: all OFF',
+      logMappingChanged: (text) => `Mapping changed to: ${text}`,
+      logGamepadConnected: (id) => `Gamepad API detected: ${id}`,
+      logGamepadDisconnected: (id) => `Gamepad API disconnected: ${id}`,
+    },
+    pl: {
+      pageTitle: 'Buzz! Tester — Tester sprzętowy SCEH-0005',
+      metaDescription: 'Przeglądarkowy tester kontrolerów Sony PlayStation Buzz! (SCEH-0005) przez WebHID i Gamepad API z obsługą diod LED.',
+      subtitle: 'Tester przycisków i diod LED dla kontrolerów PlayStation Buzz! (WebHID + Gamepad API)',
+      statusDisconnected: 'Niepodłączono',
+      statusHidConnected: 'WebHID Połączono',
+      statusGamepadConnected: 'Gamepad API (bez LED)',
+      btnConnectHid: 'Połącz WebHID (LED + Przyciski)',
+      btnConnectAny: 'Wszystkie HID…',
+      btnConnectAnyTitle: 'Pokaż wszystkie urządzenia HID (np. zamienniki lub inne PID)',
+      btnDisconnect: 'Rozłącz',
+      labelProgress: 'Postęp testu wszystkich przycisków',
+      btnReset: 'Resetuj',
+      labelLedControl: 'Sterowanie diodami LED',
+      capRequiresHid: 'wymaga WebHID',
+      capActiveHid: 'aktywne (WebHID)',
+      capPreviewOnly: 'tylko podgląd (połącz WebHID dla LED)',
+      btnLedAllOn: 'Wszystkie ON',
+      btnLedAllOff: 'Wszystkie OFF',
+      btnLedChase: 'Fala LED',
+      chkAutoLed: 'Auto-LED',
+      autoLedTitle: 'Automatycznie zapalaj diodę kontrolera po wciśnięciu czerwonego przycisku BUZZ',
+      labelModes: 'Tryby i opcje',
+      chkQuizMode: 'Kto pierwszy (Quiz)',
+      quizModeTitle: 'Tryb teleturnieju: mierzy kto pierwszy wcisnął czerwony przycisk BUZZ',
+      chkSound: 'Dźwięk',
+      soundTitle: 'Odtwarzaj krótki dźwięk po wciśnięciu przycisku',
+      mapStandard: 'Mapa: Standard SCEH-0005 (Y-G-O-B)',
+      mapSequential: 'Mapa: Odwrócona (B-O-G-Y)',
+      quizBadge: 'TRYB QUIZ',
+      quizWaiting: 'Czekam na wciśnięcie czerwonego przycisku BUZZ…',
+      quizWinner: (n) => `Pierwszy: BUZZER ${n}!`,
+      btnQuizReset: 'Nowa runda (Spacja)',
+      hintHtml: '<strong>Podłącz zestaw SCEH-0005 do USB</strong> i kliknij <em>Połącz WebHID</em> (Chrome/Edge/Opera — pełna obsługa przycisków i diod LED) lub po prostu wciśnij dowolny przycisk na kontrolerze, aby uruchomić tryb <em>Gamepad API</em>. Możesz też klikać przyciski myszką lub użyć klawiszy <kbd>1</kbd>–<kbd>4</kbd>, żeby przetestować interfejs.',
+      labelGamepad: 'Gamepad:',
+      inspectorTitle: 'Inspektor sprzętowy & Surowe dane',
+      metaModeLabel: 'Tryb:',
+      metaDeviceLabel: 'Urządzenie:',
+      metaRateLabel: 'Raporty:',
+      modeNone: 'Symulacja / Brak',
+      cardRawHid: 'Surowy pakiet HID (Hex & Bity)',
+      waitingInput: 'Oczekiwanie na dane wejściowe…',
+      cardMatrix: 'Matryca 20 przycisków (Indeksy B0–B19)',
+      cardEventLog: 'Dziennik zdarzeń',
+      btnClear: 'Wyczyść',
+      footerShortcutsHtml: 'Skróty: <kbd>1</kbd>–<kbd>4</kbd> Buzzer 1–4 &middot; <kbd>L</kbd> Fala LED &middot; <kbd>R</kbd> Reset testu &middot; <kbd>Spacja</kbd> Nowa runda Quiz',
+      colors: {
+        red: 'BUZZ',
+        blue: 'NIEBIESKI',
+        orange: 'POMARAŃCZOWY',
+        green: 'ZIELONY',
+        yellow: 'ŻÓŁTY',
+      },
+      ariaRed: (n) => `Buzzer ${n} Czerwony BUZZ`,
+      ariaColor: (n, label) => `Buzzer ${n} ${label}`,
+      logReady: 'Gotowy. Podłącz kontroler lub kliknij przycisk na ekranie.',
+      logCleared: 'Dziennik wyczyszczony.',
+      logPressed: (n, label, count) => `Buzzer ${n} — ${label} wciśnięty (#${count})`,
+      logReset: 'Zresetowano liczniki i postęp testu.',
+      logLedError: (msg) => `Błąd wysyłania LED: ${msg}`,
+      logChaseStarted: 'Uruchomiono test fali LED.',
+      logHidConnected: (name, vidpid, outLen) => `Połączono WebHID: ${name} (${vidpid}, OUT=${outLen}B)`,
+      logHidOpenError: (msg) => `Nie udało się otworzyć WebHID: ${msg}`,
+      logHidNoSupport: 'Ta przeglądarka nie obsługuje WebHID. Użyj Chrome/Edge/Opera lub przetestuj przyciski przez Gamepad API.',
+      alertHidNoSupport: 'Twoja przeglądarka nie obsługuje WebHID (potrzebne do sterowania diodami LED). Możesz nadal testować przyciski przez Gamepad API lub otworzyć stronę w Chrome/Edge.',
+      logHidPickError: (msg) => `Błąd wyboru urządzenia WebHID: ${msg}`,
+      logHidDisconnected: 'Rozłączono urządzenie WebHID.',
+      logHidUnplugged: 'Odłączono kontroler USB (WebHID).',
+      logLedAllOn: 'LED: wszystkie ON',
+      logLedAllOff: 'LED: wszystkie OFF',
+      logMappingChanged: (text) => `Zmieniono mapowanie na: ${text}`,
+      logGamepadConnected: (id) => `Wykryto Gamepad API: ${id}`,
+      logGamepadDisconnected: (id) => `Odłączono Gamepad API: ${id}`,
+    },
+    es: {
+      pageTitle: 'Buzz! Tester — Probador de hardware SCEH-0005',
+      metaDescription: 'Probador web para mandos Sony PlayStation Buzz! (SCEH-0005) mediante WebHID y Gamepad API con control de LEDs físicos.',
+      subtitle: 'Probador de botones y LEDs para mandos PlayStation Buzz! (WebHID + Gamepad API)',
+      statusDisconnected: 'Desconectado',
+      statusHidConnected: 'WebHID Conectado',
+      statusGamepadConnected: 'Gamepad API (sin LED)',
+      btnConnectHid: 'Conectar WebHID (LED + Botones)',
+      btnConnectAny: 'Todos HID…',
+      btnConnectAnyTitle: 'Mostrar todos los dispositivos HID (p. ej. clones o PID alternativos)',
+      btnDisconnect: 'Desconectar',
+      labelProgress: 'Progreso de prueba de todos los botones',
+      btnReset: 'Reiniciar',
+      labelLedControl: 'Control de LEDs',
+      capRequiresHid: 'requiere WebHID',
+      capActiveHid: 'activo (WebHID)',
+      capPreviewOnly: 'solo vista previa (conecta WebHID para LED)',
+      btnLedAllOn: 'Todos ON',
+      btnLedAllOff: 'Todos OFF',
+      btnLedChase: 'Ola LED',
+      chkAutoLed: 'Auto-LED',
+      autoLedTitle: 'Enciende automáticamente el LED del mando al pulsar el botón rojo BUZZ',
+      labelModes: 'Modos y opciones',
+      chkQuizMode: 'Quién pulsa primero (Quiz)',
+      quizModeTitle: 'Modo concurso: detecta quién pulsó primero el botón rojo BUZZ',
+      chkSound: 'Sonido',
+      soundTitle: 'Reproducir un tono corto al pulsar un botón',
+      mapStandard: 'Mapa: Estándar SCEH-0005 (Y-G-O-B)',
+      mapSequential: 'Mapa: Invertido (B-O-G-Y)',
+      quizBadge: 'MODO QUIZ',
+      quizWaiting: 'Esperando a que se pulse un botón rojo BUZZ…',
+      quizWinner: (n) => `¡Primero: BUZZER ${n}!`,
+      btnQuizReset: 'Nueva ronda (Espacio)',
+      hintHtml: '<strong>Conecta tu set USB SCEH-0005</strong> y haz clic en <em>Conectar WebHID</em> (Chrome/Edge/Opera — soporte completo de botones y LEDs) o simplemente pulsa cualquier botón del mando para usar <em>Gamepad API</em>. También puedes hacer clic con el ratón o pulsar <kbd>1</kbd>–<kbd>4</kbd> para probar la interfaz.',
+      labelGamepad: 'Gamepad:',
+      inspectorTitle: 'Inspector de hardware y datos sin procesar',
+      metaModeLabel: 'Modo:',
+      metaDeviceLabel: 'Dispositivo:',
+      metaRateLabel: 'Informes:',
+      modeNone: 'Simulación / Ninguno',
+      cardRawHid: 'Paquete HID sin procesar (Hex y Bits)',
+      waitingInput: 'Esperando datos de entrada…',
+      cardMatrix: 'Matriz de 20 botones (Índices B0–B19)',
+      cardEventLog: 'Registro de eventos',
+      btnClear: 'Limpiar',
+      footerShortcutsHtml: 'Atajos: <kbd>1</kbd>–<kbd>4</kbd> Buzzer 1–4 &middot; <kbd>L</kbd> Ola LED &middot; <kbd>R</kbd> Reiniciar &middot; <kbd>Espacio</kbd> Nueva ronda Quiz',
+      colors: {
+        red: 'BUZZ',
+        blue: 'AZUL',
+        orange: 'NARANJA',
+        green: 'VERDE',
+        yellow: 'AMARILLO',
+      },
+      ariaRed: (n) => `Buzzer ${n} Rojo BUZZ`,
+      ariaColor: (n, label) => `Buzzer ${n} ${label}`,
+      logReady: 'Listo. Conecta un mando o haz clic en cualquier botón en pantalla.',
+      logCleared: 'Registro limpiado.',
+      logPressed: (n, label, count) => `Buzzer ${n} — ${label} pulsado (#${count})`,
+      logReset: 'Contadores y progreso de prueba reiniciados.',
+      logLedError: (msg) => `Error al enviar LED: ${msg}`,
+      logChaseStarted: 'Prueba de ola LED iniciada.',
+      logHidConnected: (name, vidpid, outLen) => `WebHID conectado: ${name} (${vidpid}, OUT=${outLen}B)`,
+      logHidOpenError: (msg) => `No se pudo abrir WebHID: ${msg}`,
+      logHidNoSupport: 'Este navegador no soporta WebHID. Usa Chrome/Edge/Opera o prueba los botones con Gamepad API.',
+      alertHidNoSupport: 'Tu navegador no soporta WebHID (necesario para controlar los LEDs físicos). Aún puedes probar los botones mediante Gamepad API o abrir esta página en Chrome/Edge.',
+      logHidPickError: (msg) => `Error al seleccionar dispositivo WebHID: ${msg}`,
+      logHidDisconnected: 'Dispositivo WebHID desconectado.',
+      logHidUnplugged: 'Mando USB desconectado (WebHID).',
+      logLedAllOn: 'LED: todos ON',
+      logLedAllOff: 'LED: todos OFF',
+      logMappingChanged: (text) => `Mapeo cambiado a: ${text}`,
+      logGamepadConnected: (id) => `Gamepad API detectado: ${id}`,
+      logGamepadDisconnected: (id) => `Gamepad API desconectado: ${id}`,
+    },
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('buzz_lang');
+      if (saved && I18N[saved]) return saved;
+    } catch {
+      // Ignore storage errors
+    }
+    const langs = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || 'en'];
+    for (const raw of langs) {
+      const code = String(raw || '').toLowerCase().split('-')[0];
+      if (code === 'pl') return 'pl';
+      if (code === 'es') return 'es';
+      if (code === 'en') return 'en';
+    }
+    return 'en';
+  }
+
   // Visual top-to-bottom order of buttons on each physical SCEH-0005 handset
   const BUTTON_DEFS = [
-    { id: 'red', label: 'BUZZ', short: 'R', kind: 'red' },
-    { id: 'blue', label: 'NIEBIESKI', short: 'B', kind: 'color' },
-    { id: 'orange', label: 'POMARAŃCZOWY', short: 'O', kind: 'color' },
-    { id: 'green', label: 'ZIELONY', short: 'G', kind: 'color' },
-    { id: 'yellow', label: 'ŻÓŁTY', short: 'Y', kind: 'color' },
+    { id: 'red', short: 'R', kind: 'red' },
+    { id: 'blue', short: 'B', kind: 'color' },
+    { id: 'orange', short: 'O', kind: 'color' },
+    { id: 'green', short: 'G', kind: 'color' },
+    { id: 'yellow', short: 'Y', kind: 'color' },
   ];
 
   // Bit / button index offsets within each controller's 5-button group
@@ -26,6 +273,7 @@
 
   // Application state
   const state = {
+    lang: detectInitialLang(),
     mode: 'none', // 'none' | 'webhid' | 'gamepad'
     hidDevice: null,
     hidOutputReportLength: 7,
@@ -42,7 +290,6 @@
     pressed: Array.from({ length: 4 }, () => ({
       red: false, blue: false, orange: false, green: false, yellow: false,
     })),
-    // Separate virtual press tracking (mouse / keyboard) so hardware polling doesn't overwrite it
     virtualPressed: Array.from({ length: 4 }, () => ({
       red: false, blue: false, orange: false, green: false, yellow: false,
     })),
@@ -66,8 +313,11 @@
     quizOrder: [], // [{ controller: 0..3, time: performance.now() }]
   };
 
+  const t = () => I18N[state.lang] || I18N.en;
+
   // DOM references
   const dom = {
+    langButtons: Array.from(document.querySelectorAll('.lang-btn')),
     statusPill: document.getElementById('status-pill'),
     statusText: document.getElementById('status-text'),
     btnConnectHid: document.getElementById('btn-connect-hid'),
@@ -89,6 +339,7 @@
     quizOrder: document.getElementById('quiz-order'),
     btnQuizReset: document.getElementById('btn-quiz-reset'),
     connectHint: document.getElementById('connect-hint'),
+    hintText: document.getElementById('hint-text'),
     gamepadPicker: document.getElementById('gamepad-picker'),
     selectGamepad: document.getElementById('select-gamepad'),
     buzzersGrid: document.getElementById('buzzers-grid'),
@@ -101,11 +352,72 @@
     rawMatrix: document.getElementById('raw-matrix'),
     eventLog: document.getElementById('event-log'),
     btnClearLog: document.getElementById('btn-clear-log'),
+    footerShortcuts: document.getElementById('footer-shortcuts'),
   };
 
   // Cached element references per handset
   const handsetEls = [];
   const matrixCells = [];
+
+  function applyLanguage(lang, persist = false) {
+    if (!I18N[lang]) lang = 'en';
+    state.lang = lang;
+    if (persist) {
+      try {
+        localStorage.setItem('buzz_lang', lang);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    const dict = t();
+    document.documentElement.lang = lang;
+    document.title = dict.pageTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', dict.metaDescription);
+
+    for (const btn of dom.langButtons) {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.dataset.i18n;
+      if (typeof dict[key] === 'string') {
+        el.textContent = dict[key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const key = el.dataset.i18nTitle;
+      if (typeof dict[key] === 'string') {
+        el.title = dict[key];
+      }
+    });
+
+    dom.hintText.innerHTML = dict.hintHtml;
+    dom.footerShortcuts.innerHTML = dict.footerShortcutsHtml;
+
+    // Update dynamic handset button labels
+    for (let c = 0; c < handsetEls.length; c++) {
+      const refs = handsetEls[c];
+      refs.buttons.red.setAttribute('aria-label', dict.ariaRed(c + 1));
+      for (const def of BUTTON_DEFS) {
+        if (def.kind === 'color') {
+          const label = dict.colors[def.id];
+          refs.colorLabels[def.id].textContent = label;
+          refs.buttons[def.id].setAttribute('aria-label', dict.ariaColor(c + 1, label));
+        }
+      }
+    }
+
+    // Update placeholder in event log if untouched
+    if (dom.eventLog.children.length === 0 || (dom.eventLog.children.length === 1 && dom.eventLog.firstElementChild.classList.contains('muted'))) {
+      dom.eventLog.innerHTML = `<li class="muted">${escapeHtml(dict.logReady)}</li>`;
+    }
+
+    updateConnectionUI();
+    renderQuizOrder();
+  }
 
   // Web Audio synthesizer for buzzer feedback
   let audioCtx = null;
@@ -164,6 +476,7 @@
 
   // Build 4 Buzz! Handset cards & 20-button raw matrix
   function buildUI() {
+    const dict = t();
     dom.buzzersGrid.innerHTML = '';
     for (let c = 0; c < 4; c++) {
       const card = document.createElement('article');
@@ -181,7 +494,7 @@
 
         <div class="handset-body">
           <div class="red-buzzer-wrap">
-            <button type="button" class="buzz-btn-red" data-btn="red" aria-label="Buzzer ${c + 1} Czerwony BUZZ">
+            <button type="button" class="buzz-btn-red" data-btn="red" aria-label="${escapeHtml(dict.ariaRed(c + 1))}">
               <span>BUZZ</span>
               <span class="btn-count" data-count="red">0</span>
               <span class="tested-pip" aria-hidden="true">✓</span>
@@ -191,15 +504,18 @@
           <div class="handset-logo">BUZZ!</div>
 
           <div class="color-buttons">
-            ${BUTTON_DEFS.filter((b) => b.kind === 'color').map((b) => `
-              <button type="button" class="buzz-btn-color" data-color="${b.id}" data-btn="${b.id}" aria-label="Buzzer ${c + 1} ${b.label}">
-                <span>${b.label}</span>
-                <span class="btn-meta">
-                  <span data-count="${b.id}">0</span>
-                  <span class="check-mark" aria-hidden="true">✓</span>
-                </span>
-              </button>
-            `).join('')}
+            ${BUTTON_DEFS.filter((b) => b.kind === 'color').map((b) => {
+              const label = dict.colors[b.id];
+              return `
+                <button type="button" class="buzz-btn-color" data-color="${b.id}" data-btn="${b.id}" aria-label="${escapeHtml(dict.ariaColor(c + 1, label))}">
+                  <span data-label="${b.id}">${escapeHtml(label)}</span>
+                  <span class="btn-meta">
+                    <span data-count="${b.id}">0</span>
+                    <span class="check-mark" aria-hidden="true">✓</span>
+                  </span>
+                </button>
+              `;
+            }).join('')}
           </div>
         </div>
 
@@ -220,14 +536,17 @@
         ledLabel: card.querySelector('[data-role="led-label"]'),
         buttons: {},
         counts: {},
+        colorLabels: {},
       };
 
       for (const def of BUTTON_DEFS) {
         const btnEl = card.querySelector(`[data-btn="${def.id}"]`);
         refs.buttons[def.id] = btnEl;
         refs.counts[def.id] = btnEl.querySelector(`[data-count="${def.id}"]`);
+        if (def.kind === 'color') {
+          refs.colorLabels[def.id] = btnEl.querySelector(`[data-label="${def.id}"]`);
+        }
 
-        // Pointer simulation for testing UI without hardware
         const press = (e) => {
           e.preventDefault();
           setVirtualButton(c, def.id, true);
@@ -285,7 +604,7 @@
           }
 
           playTone(c, id);
-          addLog(`Buzzer ${c + 1} — ${def.label} wciśnięty (#${state.counts[c][id]})`);
+          addLog(t().logPressed(c + 1, t().colors[id], state.counts[c][id]));
 
           if (id === 'red') {
             if (state.quizMode) {
@@ -354,7 +673,7 @@
       }
     }
     updateProgressUI();
-    addLog('Zresetowano liczniki i postęp testu.');
+    addLog(t().logReset);
   }
 
   // Quiz / First-In Race Mode
@@ -367,7 +686,6 @@
       stopChase();
       setAllLeds([c === 0, c === 1, c === 2, c === 3]);
       handsetEls[c].card.classList.add('winner-glow');
-      dom.quizStatus.textContent = `Pierwszy: BUZZER ${c + 1}!`;
     }
     renderQuizOrder();
   }
@@ -375,10 +693,12 @@
   function renderQuizOrder() {
     if (state.quizOrder.length === 0) {
       dom.quizOrder.innerHTML = '';
-      dom.quizStatus.textContent = 'Czekam na wciśnięcie czerwonego przycisku BUZZ…';
+      dom.quizStatus.textContent = t().quizWaiting;
       return;
     }
-    const t0 = state.quizOrder[0].time;
+    const winner = state.quizOrder[0];
+    dom.quizStatus.textContent = t().quizWinner(winner.controller + 1);
+    const t0 = winner.time;
     dom.quizOrder.innerHTML = state.quizOrder.map((entry, idx) => {
       const delta = idx === 0 ? '1.' : `${idx + 1}. (+${Math.round(entry.time - t0)} ms)`;
       return `<span class="quiz-chip ${idx === 0 ? 'winner' : ''}">${delta} Buzzer ${entry.controller + 1}</span>`;
@@ -407,8 +727,6 @@
   }
 
   function buildLedPayload() {
-    // Standard Sony Buzz! output report (excluding reportId 0):
-    // [0x00, LED1, LED2, LED3, LED4, 0x00, ...] where 0xFF = ON, 0x00 = OFF
     const len = Math.max(5, state.hidOutputReportLength || 7);
     const data = new Uint8Array(len);
     data[0] = 0x00;
@@ -426,11 +744,10 @@
     try {
       await state.hidDevice.sendReport(state.hidOutputReportId, payload);
     } catch (err) {
-      // Fallback: some drivers expect 6-byte or 5-byte payload if descriptor reported differently
       try {
         await state.hidDevice.sendReport(state.hidOutputReportId, payload.slice(0, 6));
       } catch (err2) {
-        addLog(`Błąd wysyłania LED: ${err2.message || err.message}`);
+        addLog(t().logLedError(err2.message || err.message));
       }
     }
   }
@@ -461,7 +778,7 @@
     };
     tick();
     state.chaseTimer = setInterval(tick, 180);
-    addLog('Uruchomiono test fali LED.');
+    addLog(t().logChaseStarted);
   }
 
   function stopChase() {
@@ -530,9 +847,6 @@
     recordReportTick();
     renderRawBytes(bytes);
 
-    // Sony Buzz! SCEH-0005 5-byte input report:
-    // Byte 0, 1: header / padding (usually 0x7F, 0x7F or 0x00, 0x00)
-    // Byte 2, 3, 4: 20 button bits packed starting at Byte 2 bit 0
     if (bytes.length >= 5) {
       const bitfield = bytes[2] | (bytes[3] << 8) | (bytes[4] << 16);
       const bits20 = new Array(20);
@@ -541,7 +855,6 @@
       }
       applyRawBits(bits20);
     } else if (bytes.length >= 3) {
-      // Fallback for compact 3-byte clone descriptors
       const bitfield = bytes[0] | (bytes[1] << 8) | (bytes[2] << 16);
       const bits20 = new Array(20);
       for (let i = 0; i < 20; i++) {
@@ -565,19 +878,22 @@
       state.mode = 'webhid';
 
       updateConnectionUI();
-      addLog(`Połączono WebHID: ${device.productName || 'Buzz! Controller'} (${hex4(device.vendorId)}:${hex4(device.productId)}, OUT=${state.hidOutputReportLength}B)`);
+      addLog(t().logHidConnected(
+        device.productName || 'Buzz! Controller',
+        `${hex4(device.vendorId)}:${hex4(device.productId)}`,
+        state.hidOutputReportLength
+      ));
 
-      // Flash LEDs briefly on connect to confirm hardware link
       await sendLedReport();
     } catch (err) {
-      addLog(`Nie udało się otworzyć WebHID: ${err.message}`);
+      addLog(t().logHidOpenError(err.message));
     }
   }
 
   async function requestHidConnection(showAll) {
     if (!('hid' in navigator)) {
-      addLog('Ta przeglądarka nie obsługuje WebHID. Użyj Chrome/Edge/Opera lub przetestuj przyciski przez Gamepad API.');
-      alert('Twoja przeglądarka nie obsługuje WebHID (potrzebne do sterowania diodami LED). Możesz nadal testować przyciski przez Gamepad API lub otworzyć stronę w Chrome/Edge.');
+      addLog(t().logHidNoSupport);
+      alert(t().alertHidNoSupport);
       return;
     }
     try {
@@ -589,7 +905,7 @@
       }
     } catch (err) {
       if (err.name !== 'NotAllowedError') {
-        addLog(`Błąd wyboru urządzenia WebHID: ${err.message}`);
+        addLog(t().logHidPickError(err.message));
       }
     }
   }
@@ -611,7 +927,7 @@
     }
     state.mode = state.gamepadIndex !== null ? 'gamepad' : 'none';
     updateConnectionUI();
-    addLog('Rozłączono urządzenie WebHID.');
+    addLog(t().logHidDisconnected);
   }
 
   async function autoReconnectHid() {
@@ -654,7 +970,6 @@
       dom.selectGamepad.appendChild(opt);
     }
 
-    // Prefer Buzz! controller if present
     if (state.gamepadIndex === null || !pads.some((p) => p.index === state.gamepadIndex)) {
       const buzzPad = pads.find((p) => /buzz|054c/i.test(p.id)) || pads[0];
       state.gamepadIndex = buzzPad.index;
@@ -680,7 +995,6 @@
         if (snap !== lastGamepadSnapshot) {
           lastGamepadSnapshot = snap;
           recordReportTick();
-          // Synthesize pseudo-bytes for raw inspector visibility
           let bitfield = 0;
           for (let i = 0; i < 20; i++) {
             if (bits20[i]) bitfield |= (1 << i);
@@ -695,14 +1009,15 @@
 
   // Connection UI sync
   function updateConnectionUI() {
+    const dict = t();
     dom.statusPill.classList.remove('disconnected', 'connected-hid', 'connected-gamepad');
 
     if (state.mode === 'webhid' && state.hidDevice) {
       dom.statusPill.classList.add('connected-hid');
-      dom.statusText.textContent = 'WebHID Połączono';
+      dom.statusText.textContent = dict.statusHidConnected;
       dom.btnDisconnect.classList.remove('hidden');
       dom.connectHint.classList.add('hidden');
-      dom.ledCapBadge.textContent = 'aktywne (WebHID)';
+      dom.ledCapBadge.textContent = dict.capActiveHid;
       dom.ledCapBadge.classList.add('ready');
 
       dom.metaMode.textContent = 'WebHID';
@@ -711,10 +1026,10 @@
     } else if (state.mode === 'gamepad' && state.gamepadIndex !== null) {
       const gp = navigator.getGamepads ? navigator.getGamepads()[state.gamepadIndex] : null;
       dom.statusPill.classList.add('connected-gamepad');
-      dom.statusText.textContent = 'Gamepad API (bez LED)';
+      dom.statusText.textContent = dict.statusGamepadConnected;
       dom.btnDisconnect.classList.add('hidden');
       dom.connectHint.classList.remove('hidden');
-      dom.ledCapBadge.textContent = 'tylko podgląd (połącz WebHID dla LED)';
+      dom.ledCapBadge.textContent = dict.capPreviewOnly;
       dom.ledCapBadge.classList.remove('ready');
 
       dom.metaMode.textContent = 'Gamepad API';
@@ -722,13 +1037,13 @@
       dom.metaVidPid.textContent = '—';
     } else {
       dom.statusPill.classList.add('disconnected');
-      dom.statusText.textContent = 'Niepodłączono';
+      dom.statusText.textContent = dict.statusDisconnected;
       dom.btnDisconnect.classList.add('hidden');
       dom.connectHint.classList.remove('hidden');
-      dom.ledCapBadge.textContent = 'wymaga WebHID';
+      dom.ledCapBadge.textContent = dict.capRequiresHid;
       dom.ledCapBadge.classList.remove('ready');
 
-      dom.metaMode.textContent = 'Symulacja / Brak';
+      dom.metaMode.textContent = dict.modeNone;
       dom.metaDevice.textContent = '—';
       dom.metaVidPid.textContent = '—';
       dom.metaRate.textContent = '0 Hz';
@@ -737,6 +1052,12 @@
 
   // Event wiring
   function wireEvents() {
+    for (const btn of dom.langButtons) {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.dataset.lang, true);
+      });
+    }
+
     dom.btnConnectHid.addEventListener('click', () => requestHidConnection(false));
     dom.btnConnectAny.addEventListener('click', () => requestHidConnection(true));
     dom.btnDisconnect.addEventListener('click', () => disconnectHid());
@@ -745,13 +1066,13 @@
     dom.btnLedAllOn.addEventListener('click', () => {
       stopChase();
       setAllLeds([true, true, true, true]);
-      addLog('LED: wszystkie ON');
+      addLog(t().logLedAllOn);
     });
 
     dom.btnLedAllOff.addEventListener('click', () => {
       stopChase();
       setAllLeds([false, false, false, false]);
-      addLog('LED: wszystkie OFF');
+      addLog(t().logLedAllOff);
     });
 
     dom.btnLedChase.addEventListener('click', toggleChase);
@@ -772,13 +1093,13 @@
 
     dom.selectMapping.addEventListener('change', (e) => {
       state.mappingKey = e.target.value;
-      addLog(`Zmieniono mapowanie na: ${e.target.options[e.target.selectedIndex].text}`);
+      addLog(t().logMappingChanged(e.target.options[e.target.selectedIndex].text));
       applyRawBits(state.rawBits);
     });
 
     dom.btnQuizReset.addEventListener('click', resetQuizRound);
     dom.btnClearLog.addEventListener('click', () => {
-      dom.eventLog.innerHTML = '<li class="muted">Dziennik wyczyszczony.</li>';
+      dom.eventLog.innerHTML = `<li class="muted">${escapeHtml(t().logCleared)}</li>`;
     });
 
     dom.selectGamepad.addEventListener('change', (e) => {
@@ -793,18 +1114,18 @@
           stopChase();
           state.mode = state.gamepadIndex !== null ? 'gamepad' : 'none';
           updateConnectionUI();
-          addLog('Odłączono kontroler USB (WebHID).');
+          addLog(t().logHidUnplugged);
         }
       });
     }
 
     window.addEventListener('gamepadconnected', (e) => {
-      addLog(`Wykryto Gamepad API: ${e.gamepad.id}`);
+      addLog(t().logGamepadConnected(e.gamepad.id));
       refreshGamepadList();
     });
 
     window.addEventListener('gamepaddisconnected', (e) => {
-      addLog(`Odłączono Gamepad API: ${e.gamepad.id}`);
+      addLog(t().logGamepadDisconnected(e.gamepad.id));
       refreshGamepadList();
     });
 
@@ -833,9 +1154,9 @@
   // Initialize
   buildUI();
   wireEvents();
+  applyLanguage(state.lang, false);
   updateLedUI();
   updateProgressUI();
-  updateConnectionUI();
   refreshGamepadList();
   autoReconnectHid();
   requestAnimationFrame(pollGamepadLoop);

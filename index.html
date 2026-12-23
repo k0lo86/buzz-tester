@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buzz! Tester — SCEH-0005 Hardware Tester</title>
-  <meta name="description" content="Przeglądarkowy tester kontrolerów Sony PlayStation Buzz! (SCEH-0005) przez WebHID i Gamepad API z obsługą diod LED." />
+  <meta name="description" content="Browser-based hardware tester for Sony PlayStation Buzz! (SCEH-0005) controllers via WebHID and Gamepad API with physical LED support." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -21,67 +21,75 @@
         </div>
         <div>
           <h1>BUZZ! TESTER <span class="model-tag">SCEH-0005</span></h1>
-          <p class="subtitle">Tester przycisków i diod LED dla kontrolerów PlayStation Buzz! (WebHID + Gamepad API)</p>
+          <p class="subtitle" data-i18n="subtitle">Button &amp; LED tester for PlayStation Buzz! controllers (WebHID + Gamepad API)</p>
         </div>
       </div>
 
       <div class="connection-controls">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="pl">PL</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+        </div>
         <div id="status-pill" class="status-pill disconnected" role="status" aria-live="polite">
           <span class="status-dot"></span>
-          <span id="status-text">Niepodłączono</span>
+          <span id="status-text" data-i18n="statusDisconnected">Disconnected</span>
         </div>
-        <button id="btn-connect-hid" class="btn btn-primary" type="button">
-          Połącz WebHID (LED + Przyciski)
+        <button id="btn-connect-hid" class="btn btn-primary" type="button" data-i18n="btnConnectHid">
+          Connect WebHID (LED + Buttons)
         </button>
-        <button id="btn-connect-any" class="btn btn-secondary" type="button" title="Pokaż wszystkie urządzenia HID (np. zamienniki lub inne PID)">
-          Wszystkie HID…
+        <button id="btn-connect-any" class="btn btn-secondary" type="button" data-i18n="btnConnectAny" data-i18n-title="btnConnectAnyTitle" title="Show all HID devices (e.g. third-party clones or alternate PIDs)">
+          All HID…
         </button>
-        <button id="btn-disconnect" class="btn btn-ghost hidden" type="button">
-          Rozłącz
+        <button id="btn-disconnect" class="btn btn-ghost hidden" type="button" data-i18n="btnDisconnect">
+          Disconnect
         </button>
       </div>
     </header>
 
     <!-- Diagnostic Summary Strip -->
-    <section class="toolbar" aria-label="Narzędzia testowe">
+    <section class="toolbar" aria-label="Test controls">
       <div class="toolbar-group progress-group">
-        <div class="metric-label">Postęp testu wszystkich przycisków</div>
+        <div class="metric-label" data-i18n="labelProgress">All buttons test progress</div>
         <div class="progress-row">
           <div class="progress-track" aria-hidden="true">
             <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
           </div>
           <span id="progress-count" class="mono">0 / 20</span>
-          <button id="btn-reset-test" class="btn btn-xs btn-ghost" type="button">Resetuj</button>
+          <button id="btn-reset-test" class="btn btn-xs btn-ghost" type="button" data-i18n="btnReset">Reset</button>
         </div>
       </div>
 
       <div class="toolbar-group led-group">
-        <div class="metric-label">Sterowanie diodami LED <span id="led-capability-badge" class="cap-badge">wymaga WebHID</span></div>
+        <div class="metric-label">
+          <span data-i18n="labelLedControl">LED control</span>
+          <span id="led-capability-badge" class="cap-badge">requires WebHID</span>
+        </div>
         <div class="btn-row">
-          <button id="btn-led-all-on" class="btn btn-xs btn-secondary" type="button">Wszystkie ON</button>
-          <button id="btn-led-all-off" class="btn btn-xs btn-secondary" type="button">Wszystkie OFF</button>
-          <button id="btn-led-chase" class="btn btn-xs btn-secondary" type="button">Fala LED</button>
-          <label class="toggle-chip" title="Automatycznie zapalaj diodę kontrolera po wciśnięciu czerwonego przycisku BUZZ">
+          <button id="btn-led-all-on" class="btn btn-xs btn-secondary" type="button" data-i18n="btnLedAllOn">All ON</button>
+          <button id="btn-led-all-off" class="btn btn-xs btn-secondary" type="button" data-i18n="btnLedAllOff">All OFF</button>
+          <button id="btn-led-chase" class="btn btn-xs btn-secondary" type="button" data-i18n="btnLedChase">LED Chase</button>
+          <label class="toggle-chip" data-i18n-title="autoLedTitle" title="Automatically light up a controller's LED while its red BUZZ button is pressed">
             <input id="chk-auto-led" type="checkbox" checked />
-            <span>Auto-LED</span>
+            <span data-i18n="chkAutoLed">Auto-LED</span>
           </label>
         </div>
       </div>
 
       <div class="toolbar-group mode-group">
-        <div class="metric-label">Tryby i opcje</div>
+        <div class="metric-label" data-i18n="labelModes">Modes &amp; options</div>
         <div class="btn-row">
-          <label class="toggle-chip" title="Tryb teleturnieju: mierzy kto pierwszy wcisnął czerwony przycisk BUZZ">
+          <label class="toggle-chip" data-i18n-title="quizModeTitle" title="Quiz show mode: detects who pressed the red BUZZ button first">
             <input id="chk-quiz-mode" type="checkbox" />
-            <span>Kto pierwszy (Quiz)</span>
+            <span data-i18n="chkQuizMode">First-In (Quiz)</span>
           </label>
-          <label class="toggle-chip" title="Odtwarzaj krótki dźwięk po wciśnięciu przycisku">
+          <label class="toggle-chip" data-i18n-title="soundTitle" title="Play a short tone when a button is pressed">
             <input id="chk-sound" type="checkbox" />
-            <span>Dźwięk</span>
+            <span data-i18n="chkSound">Sound</span>
           </label>
-          <select id="select-mapping" class="select-xs" aria-label="Mapowanie kolorowych przycisków">
-            <option value="hid-standard">Mapa: Standard SCEH-0005 (Y-G-O-B)</option>
-            <option value="sequential">Mapa: Odwrócona (B-O-G-Y)</option>
+          <select id="select-mapping" class="select-xs" aria-label="Color button mapping">
+            <option value="hid-standard" data-i18n="mapStandard">Map: Standard SCEH-0005 (Y-G-O-B)</option>
+            <option value="sequential" data-i18n="mapSequential">Map: Reversed (B-O-G-Y)</option>
           </select>
         </div>
       </div>
@@ -90,47 +98,45 @@
     <!-- Quiz / Race Banner (shown when Quiz mode is active) -->
     <section id="quiz-banner" class="quiz-banner hidden" aria-live="polite">
       <div class="quiz-info">
-        <span class="quiz-badge">TRYB QUIZ</span>
-        <span id="quiz-status">Czekam na wciśnięcie czerwonego przycisku BUZZ…</span>
+        <span class="quiz-badge" data-i18n="quizBadge">QUIZ MODE</span>
+        <span id="quiz-status">Waiting for a red BUZZ button press…</span>
       </div>
       <div id="quiz-order" class="quiz-order"></div>
-      <button id="btn-quiz-reset" class="btn btn-xs btn-primary" type="button">Nowa runda (Spacja)</button>
+      <button id="btn-quiz-reset" class="btn btn-xs btn-primary" type="button" data-i18n="btnQuizReset">New round (Space)</button>
     </section>
 
     <!-- Hint Banner when disconnected -->
     <section id="connect-hint" class="hint-banner">
-      <div class="hint-text">
-        <strong>Podłącz zestaw SCEH-0005 do USB</strong> i kliknij <em>Połącz WebHID</em> (Chrome/Edge/Opera — pełna obsługa przycisków i diod LED) lub po prostu wciśnij dowolny przycisk na kontrolerze, aby uruchomić tryb <em>Gamepad API</em>. Możesz też klikać przyciski myszką lub użyć klawiszy <kbd>1</kbd>–<kbd>4</kbd>, żeby przetestować interfejs.
-      </div>
+      <div id="hint-text" class="hint-text"></div>
       <div id="gamepad-picker" class="gamepad-picker hidden">
-        <label for="select-gamepad">Gamepad:</label>
+        <label for="select-gamepad" data-i18n="labelGamepad">Gamepad:</label>
         <select id="select-gamepad" class="select-xs"></select>
       </div>
     </section>
 
     <!-- Main 4 Buzzers Grid -->
-    <main class="buzzers-grid" id="buzzers-grid" aria-label="4 kontrolery Buzz!">
+    <main class="buzzers-grid" id="buzzers-grid" aria-label="4 Buzz! controllers">
       <!-- Rendered dynamically by app.js -->
     </main>
 
     <!-- Hardware Inspector / Raw Data Panel -->
     <section class="inspector-panel">
       <div class="inspector-header">
-        <h2>Inspektor sprzętowy &amp; Surowe dane</h2>
+        <h2 data-i18n="inspectorTitle">Hardware Inspector &amp; Raw Data</h2>
         <div class="inspector-meta mono">
-          <span>Tryb: <strong id="meta-mode">Brak</strong></span>
-          <span>Urządzenie: <strong id="meta-device">—</strong></span>
+          <span><span data-i18n="metaModeLabel">Mode:</span> <strong id="meta-mode">—</strong></span>
+          <span><span data-i18n="metaDeviceLabel">Device:</span> <strong id="meta-device">—</strong></span>
           <span>VID:PID: <strong id="meta-vidpid">—</strong></span>
-          <span>Raporty: <strong id="meta-rate">0 Hz</strong></span>
+          <span><span data-i18n="metaRateLabel">Reports:</span> <strong id="meta-rate">0 Hz</strong></span>
         </div>
       </div>
 
       <div class="inspector-grid">
         <!-- Raw HID Bytes -->
         <div class="inspector-card">
-          <h3>Surowy pakiet HID (Hex &amp; Bity)</h3>
+          <h3 data-i18n="cardRawHid">Raw HID Packet (Hex &amp; Bits)</h3>
           <div id="raw-bytes" class="raw-bytes mono">
-            <span class="muted">Oczekiwanie na dane wejściowe…</span>
+            <span class="muted" data-i18n="waitingInput">Waiting for input data…</span>
           </div>
           <div class="raw-led-row mono">
             <span class="muted">OUT LED:</span>
@@ -140,26 +146,24 @@
 
         <!-- 20 Raw Button Indices -->
         <div class="inspector-card">
-          <h3>Matryca 20 przycisków (Indeksy B0–B19)</h3>
+          <h3 data-i18n="cardMatrix">20-Button Matrix (Indices B0–B19)</h3>
           <div id="raw-matrix" class="raw-matrix mono"></div>
         </div>
 
         <!-- Event Log -->
         <div class="inspector-card">
           <div class="card-title-row">
-            <h3>Dziennik zdarzeń</h3>
-            <button id="btn-clear-log" class="btn btn-xs btn-ghost" type="button">Wyczyść</button>
+            <h3 data-i18n="cardEventLog">Event Log</h3>
+            <button id="btn-clear-log" class="btn btn-xs btn-ghost" type="button" data-i18n="btnClear">Clear</button>
           </div>
-          <ul id="event-log" class="event-log mono">
-            <li class="muted">Gotowy. Podłącz kontroler lub kliknij przycisk na ekranie.</li>
-          </ul>
+          <ul id="event-log" class="event-log mono"></ul>
         </div>
       </div>
     </section>
 
     <footer class="footer">
       <span>Sony PlayStation Buzz! Controller Tester (SCEH-0005 / VID <code>0x054C</code> PID <code>0x0002</code> &amp; <code>0x1000</code>)</span>
-      <span>Skróty: <kbd>1</kbd>–<kbd>4</kbd> Buzzer 1–4 &middot; <kbd>L</kbd> Fala LED &middot; <kbd>R</kbd> Reset testu &middot; <kbd>Spacja</kbd> Nowa runda Quiz</span>
+      <span id="footer-shortcuts"></span>
     </footer>
   </div>
 
