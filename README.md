@@ -1,3 +1,5 @@
+**Polski** | [English](README.en.md)
+
 # Buzz! Tester (SCEH-0005)
 
 Przeglądarkowy tester kontrolerów **Sony PlayStation Buzz! (SCEH-0005)** na wzór klasycznych gamepad testerów, napisany w czystym HTML/CSS/JS bez żadnych zewnętrznych zależności.
